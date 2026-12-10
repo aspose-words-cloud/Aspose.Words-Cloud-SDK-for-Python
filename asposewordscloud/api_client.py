@@ -102,6 +102,7 @@ class ApiClient(object):
         'CommentsResponse, _': asposewordscloud.models.CommentsResponse,
         'CommentUpdate, _': asposewordscloud.models.CommentUpdate,
         'CompareData, _': asposewordscloud.models.CompareData,
+        'CompareDocumentResponse, _': asposewordscloud.models.CompareDocumentResponse,
         'CompareOptions, _': asposewordscloud.models.CompareOptions,
         'CompressOptions, _': asposewordscloud.models.CompressOptions,
         'CompressResponse, _': asposewordscloud.models.CompressResponse,

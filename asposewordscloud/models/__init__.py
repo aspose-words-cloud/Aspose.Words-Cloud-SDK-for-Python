@@ -32,6 +32,7 @@ from asposewordscloud.models.comments_collection import CommentsCollection
 from asposewordscloud.models.comments_response import CommentsResponse
 from asposewordscloud.models.comment_update import CommentUpdate
 from asposewordscloud.models.compare_data import CompareData
+from asposewordscloud.models.compare_document_response import CompareDocumentResponse
 from asposewordscloud.models.compare_options import CompareOptions
 from asposewordscloud.models.compress_options import CompressOptions
 from asposewordscloud.models.compress_response import CompressResponse

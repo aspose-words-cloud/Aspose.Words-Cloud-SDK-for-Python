@@ -137,11 +137,11 @@ class CompareDocumentRequest(BaseRequestObject):
             "header_params": header_params,
             "form_params": form_params,
             "collection_formats": collection_formats,
-            "response_type": 'DocumentResponse'  # noqa: E501
+            "response_type": 'CompareDocumentResponse'  # noqa: E501
         }
 
     def get_response_type(self):
-        return 'DocumentResponse'  # noqa: E501
+        return 'CompareDocumentResponse'  # noqa: E501
 
     def deserialize_response(self, api_client, response):
-        return api_client.deserialize(response.data, response.getheaders(), DocumentResponse)
+        return api_client.deserialize(response.data, response.getheaders(), CompareDocumentResponse)

@@ -937,7 +937,7 @@ class WordsApi(Encryptor, object):
         :param open_type_support bool : The value indicates whether OpenType support is on.
         :param dest_file_name str : Result path of the document after the operation. If this parameter is omitted then result of the operation will be saved as the source document.
         :param fonts_location str : Folder in filestorage with custom fonts.
-        :return: DocumentResponse
+        :return: CompareDocumentResponse
                  If the method is called asynchronously,
                  returns the request thread.
         """
@@ -962,7 +962,7 @@ class WordsApi(Encryptor, object):
 
         :param is_async bool
         :param request CompareDocumentRequest object with parameters
-        :return: DocumentResponse
+        :return: CompareDocumentResponse
                  If the method is called asynchronously,
                  returns the request thread.
         """
