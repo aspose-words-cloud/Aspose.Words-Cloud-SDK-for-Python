@@ -32,6 +32,7 @@ from asposewordscloud.models.comments_collection import CommentsCollection
 from asposewordscloud.models.comments_response import CommentsResponse
 from asposewordscloud.models.comment_update import CommentUpdate
 from asposewordscloud.models.compare_data import CompareData
+from asposewordscloud.models.compare_document_response import CompareDocumentResponse
 from asposewordscloud.models.compare_options import CompareOptions
 from asposewordscloud.models.compress_options import CompressOptions
 from asposewordscloud.models.compress_response import CompressResponse
@@ -66,6 +67,7 @@ from asposewordscloud.models.downsample_options_data import DownsampleOptionsDat
 from asposewordscloud.models.drawing_object import DrawingObject
 from asposewordscloud.models.drawing_object_collection import DrawingObjectCollection
 from asposewordscloud.models.drawing_object_insert import DrawingObjectInsert
+from asposewordscloud.models.drawing_object_insert_data import DrawingObjectInsertData
 from asposewordscloud.models.drawing_object_link import DrawingObjectLink
 from asposewordscloud.models.drawing_object_response import DrawingObjectResponse
 from asposewordscloud.models.drawing_objects_response import DrawingObjectsResponse

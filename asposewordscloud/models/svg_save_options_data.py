@@ -859,7 +859,7 @@ class SvgSaveOptionsData(object):
         :param text_output_mode: The text_output_mode of this SvgSaveOptionsData.  # noqa: E501
         :type: str
         """
-        allowed_values = ["UseSvgFonts", "UseTargetMachineFonts", "UsePlacedGlyphs"]  # noqa: E501
+        allowed_values = ["UseSvgFonts", "UseTargetMachineFonts", "UsePlacedGlyphs", "UseWebFonts"]  # noqa: E501
         if not text_output_mode.isdigit():
             if text_output_mode not in allowed_values:
                 raise ValueError(
