@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class StructuredDocumentTag(object):
@@ -298,7 +297,7 @@ class StructuredDocumentTag(object):
                     .format(appearance, allowed_values))
             self._appearance = appearance
         else:
-            self._appearance = allowed_values[int(appearance) if six.PY3 else long(appearance)]
+            self._appearance = allowed_values[int(appearance)]
 
     @property
     def date_display_locale(self):
@@ -416,7 +415,7 @@ class StructuredDocumentTag(object):
                     .format(date_storage_format, allowed_values))
             self._date_storage_format = date_storage_format
         else:
-            self._date_storage_format = allowed_values[int(date_storage_format) if six.PY3 else long(date_storage_format)]
+            self._date_storage_format = allowed_values[int(date_storage_format)]
 
     @property
     def building_block_gallery(self):
@@ -556,7 +555,7 @@ class StructuredDocumentTag(object):
                     .format(calendar_type, allowed_values))
             self._calendar_type = calendar_type
         else:
-            self._calendar_type = allowed_values[int(calendar_type) if six.PY3 else long(calendar_type)]
+            self._calendar_type = allowed_values[int(calendar_type)]
 
     @property
     def is_temporary(self):
@@ -752,7 +751,7 @@ class StructuredDocumentTag(object):
                     .format(level, allowed_values))
             self._level = level
         else:
-            self._level = allowed_values[int(level) if six.PY3 else long(level)]
+            self._level = allowed_values[int(level)]
 
     @property
     def sdt_type(self):
@@ -782,7 +781,7 @@ class StructuredDocumentTag(object):
                     .format(sdt_type, allowed_values))
             self._sdt_type = sdt_type
         else:
-            self._sdt_type = allowed_values[int(sdt_type) if six.PY3 else long(sdt_type)]
+            self._sdt_type = allowed_values[int(sdt_type)]
 
 
     def extract_files_content(self, filesContentResult):
@@ -834,7 +833,7 @@ class StructuredDocumentTag(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -862,7 +861,7 @@ class StructuredDocumentTag(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

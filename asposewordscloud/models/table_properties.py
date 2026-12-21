@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class TableProperties(object):
@@ -179,7 +178,7 @@ class TableProperties(object):
                     .format(alignment, allowed_values))
             self._alignment = alignment
         else:
-            self._alignment = allowed_values[int(alignment) if six.PY3 else long(alignment)]
+            self._alignment = allowed_values[int(alignment)]
 
     @property
     def allow_auto_fit(self):
@@ -385,7 +384,7 @@ class TableProperties(object):
                     .format(style_identifier, allowed_values))
             self._style_identifier = style_identifier
         else:
-            self._style_identifier = allowed_values[int(style_identifier) if six.PY3 else long(style_identifier)]
+            self._style_identifier = allowed_values[int(style_identifier)]
 
     @property
     def style_name(self):
@@ -437,7 +436,7 @@ class TableProperties(object):
                     .format(style_options, allowed_values))
             self._style_options = style_options
         else:
-            self._style_options = allowed_values[int(style_options) if six.PY3 else long(style_options)]
+            self._style_options = allowed_values[int(style_options)]
 
     @property
     def text_wrapping(self):
@@ -467,7 +466,7 @@ class TableProperties(object):
                     .format(text_wrapping, allowed_values))
             self._text_wrapping = text_wrapping
         else:
-            self._text_wrapping = allowed_values[int(text_wrapping) if six.PY3 else long(text_wrapping)]
+            self._text_wrapping = allowed_values[int(text_wrapping)]
 
     @property
     def top_padding(self):
@@ -524,7 +523,7 @@ class TableProperties(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -552,7 +551,7 @@ class TableProperties(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

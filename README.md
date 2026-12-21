@@ -16,6 +16,12 @@ Python Cloud SDK wraps Aspose.Words Cloud API so you could seamlessly integrate 
 - [Convert a document to desired file format](https://docs.aspose.cloud/display/wordscloud/Convert+Document+to+Destination+Format+with+Detailed+Settings+and+Save+Result+to+Storage) along with detailed settings.
 - Convert an encrypted PDF document into Word document format.
 
+## Enhancements in Version 27.1
+
+- Fixed the package metadata: 'pycryptodome' and 'typing_extensions', which the SDK imports, are now installed together with the package from PyPI.
+- Removed the dependency on 'six'; the SDK uses the Python 3 standard library instead.
+- Raised minimum dependency versions: certifi 2024.7.4, python-dateutil 2.8.2, urllib3 1.26.20, requests-toolbelt 1.0.0, pycryptodome 3.19.1. urllib3 2, python-dateutil 4 and pycryptodome 4 are supported.
+
 ## Enhancements in Version 26.12
 
 - Added 'InsertDrawingObjectByReference' method to insert a drawing object with the image passed as 'FileReference': a storage path in the document folder or its subfolders, a public HTTP(S) URL, or a request part.
@@ -301,8 +307,6 @@ Python Cloud SDK wraps Aspose.Words Cloud API so you could seamlessly integrate 
 - Added FieldOptions parameter to mail merge operations
 - Added timeout parameter to api configuration
 
-
-## Enhancements in Version 21.11
 
 
 

@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class DrawingObject(object):
@@ -296,7 +295,7 @@ class DrawingObject(object):
                     .format(relative_horizontal_position, allowed_values))
             self._relative_horizontal_position = relative_horizontal_position
         else:
-            self._relative_horizontal_position = allowed_values[int(relative_horizontal_position) if six.PY3 else long(relative_horizontal_position)]
+            self._relative_horizontal_position = allowed_values[int(relative_horizontal_position)]
 
     @property
     def left(self):
@@ -348,7 +347,7 @@ class DrawingObject(object):
                     .format(relative_vertical_position, allowed_values))
             self._relative_vertical_position = relative_vertical_position
         else:
-            self._relative_vertical_position = allowed_values[int(relative_vertical_position) if six.PY3 else long(relative_vertical_position)]
+            self._relative_vertical_position = allowed_values[int(relative_vertical_position)]
 
     @property
     def top(self):
@@ -400,7 +399,7 @@ class DrawingObject(object):
                     .format(wrap_type, allowed_values))
             self._wrap_type = wrap_type
         else:
-            self._wrap_type = allowed_values[int(wrap_type) if six.PY3 else long(wrap_type)]
+            self._wrap_type = allowed_values[int(wrap_type)]
 
 
     def extract_files_content(self, filesContentResult):
@@ -442,7 +441,7 @@ class DrawingObject(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -470,7 +469,7 @@ class DrawingObject(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

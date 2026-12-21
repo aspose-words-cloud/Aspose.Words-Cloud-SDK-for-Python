@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class ListLevel(object):
@@ -191,7 +190,7 @@ class ListLevel(object):
                     .format(number_style, allowed_values))
             self._number_style = number_style
         else:
-            self._number_style = allowed_values[int(number_style) if six.PY3 else long(number_style)]
+            self._number_style = allowed_values[int(number_style)]
 
     @property
     def number_format(self):
@@ -243,7 +242,7 @@ class ListLevel(object):
                     .format(alignment, allowed_values))
             self._alignment = alignment
         else:
-            self._alignment = allowed_values[int(alignment) if six.PY3 else long(alignment)]
+            self._alignment = allowed_values[int(alignment)]
 
     @property
     def is_legal(self):
@@ -317,7 +316,7 @@ class ListLevel(object):
                     .format(trailing_character, allowed_values))
             self._trailing_character = trailing_character
         else:
-            self._trailing_character = allowed_values[int(trailing_character) if six.PY3 else long(trailing_character)]
+            self._trailing_character = allowed_values[int(trailing_character)]
 
     @property
     def font(self):
@@ -482,7 +481,7 @@ class ListLevel(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -510,7 +509,7 @@ class ListLevel(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class FieldOptions(object):
@@ -213,7 +212,7 @@ class FieldOptions(object):
                     .format(field_index_format, allowed_values))
             self._field_index_format = field_index_format
         else:
-            self._field_index_format = allowed_values[int(field_index_format) if six.PY3 else long(field_index_format)]
+            self._field_index_format = allowed_values[int(field_index_format)]
 
     @property
     def field_update_culture_name(self):
@@ -265,7 +264,7 @@ class FieldOptions(object):
                     .format(field_update_culture_source, allowed_values))
             self._field_update_culture_source = field_update_culture_source
         else:
-            self._field_update_culture_source = allowed_values[int(field_update_culture_source) if six.PY3 else long(field_update_culture_source)]
+            self._field_update_culture_source = allowed_values[int(field_update_culture_source)]
 
     @property
     def file_name(self):
@@ -448,7 +447,7 @@ class FieldOptions(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -476,7 +475,7 @@ class FieldOptions(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

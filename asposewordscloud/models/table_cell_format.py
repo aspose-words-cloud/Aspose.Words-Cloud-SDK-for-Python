@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class TableCellFormat(object):
@@ -213,7 +212,7 @@ class TableCellFormat(object):
                     .format(horizontal_merge, allowed_values))
             self._horizontal_merge = horizontal_merge
         else:
-            self._horizontal_merge = allowed_values[int(horizontal_merge) if six.PY3 else long(horizontal_merge)]
+            self._horizontal_merge = allowed_values[int(horizontal_merge)]
 
     @property
     def left_padding(self):
@@ -265,7 +264,7 @@ class TableCellFormat(object):
                     .format(orientation, allowed_values))
             self._orientation = orientation
         else:
-            self._orientation = allowed_values[int(orientation) if six.PY3 else long(orientation)]
+            self._orientation = allowed_values[int(orientation)]
 
     @property
     def preferred_width(self):
@@ -361,7 +360,7 @@ class TableCellFormat(object):
                     .format(vertical_alignment, allowed_values))
             self._vertical_alignment = vertical_alignment
         else:
-            self._vertical_alignment = allowed_values[int(vertical_alignment) if six.PY3 else long(vertical_alignment)]
+            self._vertical_alignment = allowed_values[int(vertical_alignment)]
 
     @property
     def vertical_merge(self):
@@ -391,7 +390,7 @@ class TableCellFormat(object):
                     .format(vertical_merge, allowed_values))
             self._vertical_merge = vertical_merge
         else:
-            self._vertical_merge = allowed_values[int(vertical_merge) if six.PY3 else long(vertical_merge)]
+            self._vertical_merge = allowed_values[int(vertical_merge)]
 
     @property
     def width(self):
@@ -468,7 +467,7 @@ class TableCellFormat(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -496,7 +495,7 @@ class TableCellFormat(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

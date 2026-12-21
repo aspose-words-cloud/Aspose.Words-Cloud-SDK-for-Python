@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class ListInsert(object):
@@ -87,7 +86,7 @@ class ListInsert(object):
                     .format(template, allowed_values))
             self._template = template
         else:
-            self._template = allowed_values[int(template) if six.PY3 else long(template)]
+            self._template = allowed_values[int(template)]
 
 
     def extract_files_content(self, filesContentResult):
@@ -102,7 +101,7 @@ class ListInsert(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -130,7 +129,7 @@ class ListInsert(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

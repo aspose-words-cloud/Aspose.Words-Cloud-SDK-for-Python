@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class MetafileRenderingOptionsData(object):
@@ -112,7 +111,7 @@ class MetafileRenderingOptionsData(object):
                     .format(emf_plus_dual_rendering_mode, allowed_values))
             self._emf_plus_dual_rendering_mode = emf_plus_dual_rendering_mode
         else:
-            self._emf_plus_dual_rendering_mode = allowed_values[int(emf_plus_dual_rendering_mode) if six.PY3 else long(emf_plus_dual_rendering_mode)]
+            self._emf_plus_dual_rendering_mode = allowed_values[int(emf_plus_dual_rendering_mode)]
 
     @property
     def emulate_raster_operations(self):
@@ -208,7 +207,7 @@ class MetafileRenderingOptionsData(object):
                     .format(rendering_mode, allowed_values))
             self._rendering_mode = rendering_mode
         else:
-            self._rendering_mode = allowed_values[int(rendering_mode) if six.PY3 else long(rendering_mode)]
+            self._rendering_mode = allowed_values[int(rendering_mode)]
 
     @property
     def use_emf_embedded_to_wmf(self):
@@ -243,7 +242,7 @@ class MetafileRenderingOptionsData(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -271,7 +270,7 @@ class MetafileRenderingOptionsData(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

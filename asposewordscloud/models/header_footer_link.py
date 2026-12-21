@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class HeaderFooterLink(object):
@@ -114,7 +113,7 @@ class HeaderFooterLink(object):
                     .format(type, allowed_values))
             self._type = type
         else:
-            self._type = allowed_values[int(type) if six.PY3 else long(type)]
+            self._type = allowed_values[int(type)]
 
 
     def extract_files_content(self, filesContentResult):
@@ -134,7 +133,7 @@ class HeaderFooterLink(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -162,7 +161,7 @@ class HeaderFooterLink(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

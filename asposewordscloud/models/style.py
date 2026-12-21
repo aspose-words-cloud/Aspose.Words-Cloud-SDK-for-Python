@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class Style(object):
@@ -296,7 +295,7 @@ class Style(object):
                     .format(type, allowed_values))
             self._type = type
         else:
-            self._type = allowed_values[int(type) if six.PY3 else long(type)]
+            self._type = allowed_values[int(type)]
 
     @property
     def is_heading(self):
@@ -370,7 +369,7 @@ class Style(object):
                     .format(style_identifier, allowed_values))
             self._style_identifier = style_identifier
         else:
-            self._style_identifier = allowed_values[int(style_identifier) if six.PY3 else long(style_identifier)]
+            self._style_identifier = allowed_values[int(style_identifier)]
 
     @property
     def name(self):
@@ -434,7 +433,7 @@ class Style(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -462,7 +461,7 @@ class Style(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

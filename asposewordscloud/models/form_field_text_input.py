@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class FormFieldTextInput(object):
@@ -421,7 +420,7 @@ class FormFieldTextInput(object):
                     .format(text_input_type, allowed_values))
             self._text_input_type = text_input_type
         else:
-            self._text_input_type = allowed_values[int(text_input_type) if six.PY3 else long(text_input_type)]
+            self._text_input_type = allowed_values[int(text_input_type)]
 
     @property
     def text_input_default(self):
@@ -502,7 +501,7 @@ class FormFieldTextInput(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -530,7 +529,7 @@ class FormFieldTextInput(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

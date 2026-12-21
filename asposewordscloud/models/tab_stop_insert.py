@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class TabStopInsert(object):
@@ -97,7 +96,7 @@ class TabStopInsert(object):
                     .format(alignment, allowed_values))
             self._alignment = alignment
         else:
-            self._alignment = allowed_values[int(alignment) if six.PY3 else long(alignment)]
+            self._alignment = allowed_values[int(alignment)]
 
     @property
     def leader(self):
@@ -127,7 +126,7 @@ class TabStopInsert(object):
                     .format(leader, allowed_values))
             self._leader = leader
         else:
-            self._leader = allowed_values[int(leader) if six.PY3 else long(leader)]
+            self._leader = allowed_values[int(leader)]
 
     @property
     def position(self):
@@ -168,7 +167,7 @@ class TabStopInsert(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -196,7 +195,7 @@ class TabStopInsert(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

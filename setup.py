@@ -22,7 +22,7 @@ VERSION = "26.12.0"
 # prerequisite: setuptools
 # http://pypi.python.org/pypi/setuptools
 
-REQUIRES = ["urllib3 >= 1.16", "six >= 1.10", "requests-toolbelt >= 0.9.1", "certifi", "python-dateutil"]
+REQUIRES = ["certifi >= 2024.7.4", "python_dateutil >= 2.8.2", "urllib3 >= 1.26.20", "requests-toolbelt >= 1.0.0", "pycryptodome >= 3.19.1", "typing_extensions >= 4.7.0"]
 
 from os import path
 this_directory = path.abspath(path.dirname(__file__))

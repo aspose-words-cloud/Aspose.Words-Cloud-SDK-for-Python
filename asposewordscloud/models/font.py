@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class Font(object):
@@ -1035,7 +1034,7 @@ class Font(object):
                     .format(style_identifier, allowed_values))
             self._style_identifier = style_identifier
         else:
-            self._style_identifier = allowed_values[int(style_identifier) if six.PY3 else long(style_identifier)]
+            self._style_identifier = allowed_values[int(style_identifier)]
 
     @property
     def style_name(self):
@@ -1131,7 +1130,7 @@ class Font(object):
                     .format(text_effect, allowed_values))
             self._text_effect = text_effect
         else:
-            self._text_effect = allowed_values[int(text_effect) if six.PY3 else long(text_effect)]
+            self._text_effect = allowed_values[int(text_effect)]
 
     @property
     def underline(self):
@@ -1161,7 +1160,7 @@ class Font(object):
                     .format(underline, allowed_values))
             self._underline = underline
         else:
-            self._underline = allowed_values[int(underline) if six.PY3 else long(underline)]
+            self._underline = allowed_values[int(underline)]
 
     @property
     def underline_color(self):
@@ -1256,7 +1255,7 @@ class Font(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -1284,7 +1283,7 @@ class Font(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

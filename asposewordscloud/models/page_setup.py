@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class PageSetup(object):
@@ -298,7 +297,7 @@ class PageSetup(object):
                     .format(border_applies_to, allowed_values))
             self._border_applies_to = border_applies_to
         else:
-            self._border_applies_to = allowed_values[int(border_applies_to) if six.PY3 else long(border_applies_to)]
+            self._border_applies_to = allowed_values[int(border_applies_to)]
 
     @property
     def border_distance_from(self):
@@ -328,7 +327,7 @@ class PageSetup(object):
                     .format(border_distance_from, allowed_values))
             self._border_distance_from = border_distance_from
         else:
-            self._border_distance_from = allowed_values[int(border_distance_from) if six.PY3 else long(border_distance_from)]
+            self._border_distance_from = allowed_values[int(border_distance_from)]
 
     @property
     def bottom_margin(self):
@@ -556,7 +555,7 @@ class PageSetup(object):
                     .format(line_number_restart_mode, allowed_values))
             self._line_number_restart_mode = line_number_restart_mode
         else:
-            self._line_number_restart_mode = allowed_values[int(line_number_restart_mode) if six.PY3 else long(line_number_restart_mode)]
+            self._line_number_restart_mode = allowed_values[int(line_number_restart_mode)]
 
     @property
     def line_starting_number(self):
@@ -608,7 +607,7 @@ class PageSetup(object):
                     .format(orientation, allowed_values))
             self._orientation = orientation
         else:
-            self._orientation = allowed_values[int(orientation) if six.PY3 else long(orientation)]
+            self._orientation = allowed_values[int(orientation)]
 
     @property
     def other_pages_tray(self):
@@ -682,7 +681,7 @@ class PageSetup(object):
                     .format(page_number_style, allowed_values))
             self._page_number_style = page_number_style
         else:
-            self._page_number_style = allowed_values[int(page_number_style) if six.PY3 else long(page_number_style)]
+            self._page_number_style = allowed_values[int(page_number_style)]
 
     @property
     def page_starting_number(self):
@@ -756,7 +755,7 @@ class PageSetup(object):
                     .format(paper_size, allowed_values))
             self._paper_size = paper_size
         else:
-            self._paper_size = allowed_values[int(paper_size) if six.PY3 else long(paper_size)]
+            self._paper_size = allowed_values[int(paper_size)]
 
     @property
     def restart_page_numbering(self):
@@ -852,7 +851,7 @@ class PageSetup(object):
                     .format(section_start, allowed_values))
             self._section_start = section_start
         else:
-            self._section_start = allowed_values[int(section_start) if six.PY3 else long(section_start)]
+            self._section_start = allowed_values[int(section_start)]
 
     @property
     def suppress_endnotes(self):
@@ -926,7 +925,7 @@ class PageSetup(object):
                     .format(vertical_alignment, allowed_values))
             self._vertical_alignment = vertical_alignment
         else:
-            self._vertical_alignment = allowed_values[int(vertical_alignment) if six.PY3 else long(vertical_alignment)]
+            self._vertical_alignment = allowed_values[int(vertical_alignment)]
 
 
     def extract_files_content(self, filesContentResult):
@@ -972,7 +971,7 @@ class PageSetup(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -1000,7 +999,7 @@ class PageSetup(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

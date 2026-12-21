@@ -30,7 +30,6 @@ import uuid
 import unittest
 import warnings
 import asposewordscloud
-import six
 import xmlrunner
 
 
@@ -60,8 +59,7 @@ class BaseTestContext(unittest.TestCase):
         creds = self.read_config()
         self.words_api = asposewordscloud.WordsApi(creds['ClientId'], creds['ClientSecret'], creds['BaseUrl'])
 
-        if six.PY3:
-            warnings.simplefilter("ignore", ResourceWarning)
+        warnings.simplefilter("ignore", ResourceWarning)
 
     def open_file(self, path, mode='rb'):
         file = open(path, mode)

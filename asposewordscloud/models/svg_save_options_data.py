@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class SvgSaveOptionsData(object):
@@ -269,7 +268,7 @@ class SvgSaveOptionsData(object):
                     .format(dml3_d_effects_rendering_mode, allowed_values))
             self._dml3_d_effects_rendering_mode = dml3_d_effects_rendering_mode
         else:
-            self._dml3_d_effects_rendering_mode = allowed_values[int(dml3_d_effects_rendering_mode) if six.PY3 else long(dml3_d_effects_rendering_mode)]
+            self._dml3_d_effects_rendering_mode = allowed_values[int(dml3_d_effects_rendering_mode)]
 
     @property
     def dml_effects_rendering_mode(self):
@@ -299,7 +298,7 @@ class SvgSaveOptionsData(object):
                     .format(dml_effects_rendering_mode, allowed_values))
             self._dml_effects_rendering_mode = dml_effects_rendering_mode
         else:
-            self._dml_effects_rendering_mode = allowed_values[int(dml_effects_rendering_mode) if six.PY3 else long(dml_effects_rendering_mode)]
+            self._dml_effects_rendering_mode = allowed_values[int(dml_effects_rendering_mode)]
 
     @property
     def dml_rendering_mode(self):
@@ -329,7 +328,7 @@ class SvgSaveOptionsData(object):
                     .format(dml_rendering_mode, allowed_values))
             self._dml_rendering_mode = dml_rendering_mode
         else:
-            self._dml_rendering_mode = allowed_values[int(dml_rendering_mode) if six.PY3 else long(dml_rendering_mode)]
+            self._dml_rendering_mode = allowed_values[int(dml_rendering_mode)]
 
     @property
     def file_name(self):
@@ -381,7 +380,7 @@ class SvgSaveOptionsData(object):
                     .format(iml_rendering_mode, allowed_values))
             self._iml_rendering_mode = iml_rendering_mode
         else:
-            self._iml_rendering_mode = allowed_values[int(iml_rendering_mode) if six.PY3 else long(iml_rendering_mode)]
+            self._iml_rendering_mode = allowed_values[int(iml_rendering_mode)]
 
     @property
     def update_ambiguous_text_font(self):
@@ -543,7 +542,7 @@ class SvgSaveOptionsData(object):
                     .format(color_mode, allowed_values))
             self._color_mode = color_mode
         else:
-            self._color_mode = allowed_values[int(color_mode) if six.PY3 else long(color_mode)]
+            self._color_mode = allowed_values[int(color_mode)]
 
     @property
     def jpeg_quality(self):
@@ -617,7 +616,7 @@ class SvgSaveOptionsData(object):
                     .format(numeral_format, allowed_values))
             self._numeral_format = numeral_format
         else:
-            self._numeral_format = allowed_values[int(numeral_format) if six.PY3 else long(numeral_format)]
+            self._numeral_format = allowed_values[int(numeral_format)]
 
     @property
     def optimize_output(self):
@@ -867,7 +866,7 @@ class SvgSaveOptionsData(object):
                     .format(text_output_mode, allowed_values))
             self._text_output_mode = text_output_mode
         else:
-            self._text_output_mode = allowed_values[int(text_output_mode) if six.PY3 else long(text_output_mode)]
+            self._text_output_mode = allowed_values[int(text_output_mode)]
 
     @property
     def save_format(self):
@@ -929,7 +928,7 @@ class SvgSaveOptionsData(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -957,7 +956,7 @@ class SvgSaveOptionsData(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

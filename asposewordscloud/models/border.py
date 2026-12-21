@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class Border(object):
@@ -139,7 +138,7 @@ class Border(object):
                     .format(border_type, allowed_values))
             self._border_type = border_type
         else:
-            self._border_type = allowed_values[int(border_type) if six.PY3 else long(border_type)]
+            self._border_type = allowed_values[int(border_type)]
 
     @property
     def color(self):
@@ -213,7 +212,7 @@ class Border(object):
                     .format(line_style, allowed_values))
             self._line_style = line_style
         else:
-            self._line_style = allowed_values[int(line_style) if six.PY3 else long(line_style)]
+            self._line_style = allowed_values[int(line_style)]
 
     @property
     def line_width(self):
@@ -284,7 +283,7 @@ class Border(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -312,7 +311,7 @@ class Border(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

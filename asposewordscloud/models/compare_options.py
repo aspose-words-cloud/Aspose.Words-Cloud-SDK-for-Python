@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class CompareOptions(object):
@@ -159,7 +158,7 @@ class CompareOptions(object):
                     .format(granularity, allowed_values))
             self._granularity = granularity
         else:
-            self._granularity = allowed_values[int(granularity) if six.PY3 else long(granularity)]
+            self._granularity = allowed_values[int(granularity)]
 
     @property
     def ignore_case_changes(self):
@@ -365,7 +364,7 @@ class CompareOptions(object):
                     .format(target, allowed_values))
             self._target = target
         else:
-            self._target = allowed_values[int(target) if six.PY3 else long(target)]
+            self._target = allowed_values[int(target)]
 
 
     def extract_files_content(self, filesContentResult):
@@ -378,7 +377,7 @@ class CompareOptions(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -406,7 +405,7 @@ class CompareOptions(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

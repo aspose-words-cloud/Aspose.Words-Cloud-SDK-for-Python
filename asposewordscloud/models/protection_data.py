@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class ProtectionData(object):
@@ -87,7 +86,7 @@ class ProtectionData(object):
                     .format(protection_type, allowed_values))
             self._protection_type = protection_type
         else:
-            self._protection_type = allowed_values[int(protection_type) if six.PY3 else long(protection_type)]
+            self._protection_type = allowed_values[int(protection_type)]
 
 
     def extract_files_content(self, filesContentResult):
@@ -102,7 +101,7 @@ class ProtectionData(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -130,7 +129,7 @@ class ProtectionData(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

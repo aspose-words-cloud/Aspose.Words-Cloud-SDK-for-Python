@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class PdfSaveOptionsData(object):
@@ -389,7 +388,7 @@ class PdfSaveOptionsData(object):
                     .format(dml3_d_effects_rendering_mode, allowed_values))
             self._dml3_d_effects_rendering_mode = dml3_d_effects_rendering_mode
         else:
-            self._dml3_d_effects_rendering_mode = allowed_values[int(dml3_d_effects_rendering_mode) if six.PY3 else long(dml3_d_effects_rendering_mode)]
+            self._dml3_d_effects_rendering_mode = allowed_values[int(dml3_d_effects_rendering_mode)]
 
     @property
     def dml_effects_rendering_mode(self):
@@ -419,7 +418,7 @@ class PdfSaveOptionsData(object):
                     .format(dml_effects_rendering_mode, allowed_values))
             self._dml_effects_rendering_mode = dml_effects_rendering_mode
         else:
-            self._dml_effects_rendering_mode = allowed_values[int(dml_effects_rendering_mode) if six.PY3 else long(dml_effects_rendering_mode)]
+            self._dml_effects_rendering_mode = allowed_values[int(dml_effects_rendering_mode)]
 
     @property
     def dml_rendering_mode(self):
@@ -449,7 +448,7 @@ class PdfSaveOptionsData(object):
                     .format(dml_rendering_mode, allowed_values))
             self._dml_rendering_mode = dml_rendering_mode
         else:
-            self._dml_rendering_mode = allowed_values[int(dml_rendering_mode) if six.PY3 else long(dml_rendering_mode)]
+            self._dml_rendering_mode = allowed_values[int(dml_rendering_mode)]
 
     @property
     def file_name(self):
@@ -501,7 +500,7 @@ class PdfSaveOptionsData(object):
                     .format(iml_rendering_mode, allowed_values))
             self._iml_rendering_mode = iml_rendering_mode
         else:
-            self._iml_rendering_mode = allowed_values[int(iml_rendering_mode) if six.PY3 else long(iml_rendering_mode)]
+            self._iml_rendering_mode = allowed_values[int(iml_rendering_mode)]
 
     @property
     def update_ambiguous_text_font(self):
@@ -663,7 +662,7 @@ class PdfSaveOptionsData(object):
                     .format(color_mode, allowed_values))
             self._color_mode = color_mode
         else:
-            self._color_mode = allowed_values[int(color_mode) if six.PY3 else long(color_mode)]
+            self._color_mode = allowed_values[int(color_mode)]
 
     @property
     def jpeg_quality(self):
@@ -737,7 +736,7 @@ class PdfSaveOptionsData(object):
                     .format(numeral_format, allowed_values))
             self._numeral_format = numeral_format
         else:
-            self._numeral_format = allowed_values[int(numeral_format) if six.PY3 else long(numeral_format)]
+            self._numeral_format = allowed_values[int(numeral_format)]
 
     @property
     def optimize_output(self):
@@ -833,7 +832,7 @@ class PdfSaveOptionsData(object):
                     .format(attachments_embedding_mode, allowed_values))
             self._attachments_embedding_mode = attachments_embedding_mode
         else:
-            self._attachments_embedding_mode = allowed_values[int(attachments_embedding_mode) if six.PY3 else long(attachments_embedding_mode)]
+            self._attachments_embedding_mode = allowed_values[int(attachments_embedding_mode)]
 
     @property
     def cache_background_graphics(self):
@@ -885,7 +884,7 @@ class PdfSaveOptionsData(object):
                     .format(compliance, allowed_values))
             self._compliance = compliance
         else:
-            self._compliance = allowed_values[int(compliance) if six.PY3 else long(compliance)]
+            self._compliance = allowed_values[int(compliance)]
 
     @property
     def create_note_hyperlinks(self):
@@ -937,7 +936,7 @@ class PdfSaveOptionsData(object):
                     .format(custom_properties_export, allowed_values))
             self._custom_properties_export = custom_properties_export
         else:
-            self._custom_properties_export = allowed_values[int(custom_properties_export) if six.PY3 else long(custom_properties_export)]
+            self._custom_properties_export = allowed_values[int(custom_properties_export)]
 
     @property
     def digital_signature_details(self):
@@ -1143,7 +1142,7 @@ class PdfSaveOptionsData(object):
                     .format(font_embedding_mode, allowed_values))
             self._font_embedding_mode = font_embedding_mode
         else:
-            self._font_embedding_mode = allowed_values[int(font_embedding_mode) if six.PY3 else long(font_embedding_mode)]
+            self._font_embedding_mode = allowed_values[int(font_embedding_mode)]
 
     @property
     def generate_form_field_scripts(self):
@@ -1195,7 +1194,7 @@ class PdfSaveOptionsData(object):
                     .format(header_footer_bookmarks_export_mode, allowed_values))
             self._header_footer_bookmarks_export_mode = header_footer_bookmarks_export_mode
         else:
-            self._header_footer_bookmarks_export_mode = allowed_values[int(header_footer_bookmarks_export_mode) if six.PY3 else long(header_footer_bookmarks_export_mode)]
+            self._header_footer_bookmarks_export_mode = allowed_values[int(header_footer_bookmarks_export_mode)]
 
     @property
     def image_color_space_export_mode(self):
@@ -1225,7 +1224,7 @@ class PdfSaveOptionsData(object):
                     .format(image_color_space_export_mode, allowed_values))
             self._image_color_space_export_mode = image_color_space_export_mode
         else:
-            self._image_color_space_export_mode = allowed_values[int(image_color_space_export_mode) if six.PY3 else long(image_color_space_export_mode)]
+            self._image_color_space_export_mode = allowed_values[int(image_color_space_export_mode)]
 
     @property
     def image_compression(self):
@@ -1343,7 +1342,7 @@ class PdfSaveOptionsData(object):
                     .format(page_mode, allowed_values))
             self._page_mode = page_mode
         else:
-            self._page_mode = allowed_values[int(page_mode) if six.PY3 else long(page_mode)]
+            self._page_mode = allowed_values[int(page_mode)]
 
     @property
     def preblend_images(self):
@@ -1439,7 +1438,7 @@ class PdfSaveOptionsData(object):
                     .format(text_compression, allowed_values))
             self._text_compression = text_compression
         else:
-            self._text_compression = allowed_values[int(text_compression) if six.PY3 else long(text_compression)]
+            self._text_compression = allowed_values[int(text_compression)]
 
     @property
     def use_book_fold_printing_settings(self):
@@ -1535,7 +1534,7 @@ class PdfSaveOptionsData(object):
                     .format(zoom_behavior, allowed_values))
             self._zoom_behavior = zoom_behavior
         else:
-            self._zoom_behavior = allowed_values[int(zoom_behavior) if six.PY3 else long(zoom_behavior)]
+            self._zoom_behavior = allowed_values[int(zoom_behavior)]
 
     @property
     def zoom_factor(self):
@@ -1681,7 +1680,7 @@ class PdfSaveOptionsData(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -1709,7 +1708,7 @@ class PdfSaveOptionsData(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

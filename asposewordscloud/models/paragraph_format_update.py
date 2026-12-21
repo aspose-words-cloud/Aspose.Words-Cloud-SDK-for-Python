@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class ParagraphFormatUpdate(object):
@@ -283,7 +282,7 @@ class ParagraphFormatUpdate(object):
                     .format(alignment, allowed_values))
             self._alignment = alignment
         else:
-            self._alignment = allowed_values[int(alignment) if six.PY3 else long(alignment)]
+            self._alignment = allowed_values[int(alignment)]
 
     @property
     def bidi(self):
@@ -335,7 +334,7 @@ class ParagraphFormatUpdate(object):
                     .format(drop_cap_position, allowed_values))
             self._drop_cap_position = drop_cap_position
         else:
-            self._drop_cap_position = allowed_values[int(drop_cap_position) if six.PY3 else long(drop_cap_position)]
+            self._drop_cap_position = allowed_values[int(drop_cap_position)]
 
     @property
     def first_line_indent(self):
@@ -475,7 +474,7 @@ class ParagraphFormatUpdate(object):
                     .format(line_spacing_rule, allowed_values))
             self._line_spacing_rule = line_spacing_rule
         else:
-            self._line_spacing_rule = allowed_values[int(line_spacing_rule) if six.PY3 else long(line_spacing_rule)]
+            self._line_spacing_rule = allowed_values[int(line_spacing_rule)]
 
     @property
     def lines_to_drop(self):
@@ -549,7 +548,7 @@ class ParagraphFormatUpdate(object):
                     .format(outline_level, allowed_values))
             self._outline_level = outline_level
         else:
-            self._outline_level = allowed_values[int(outline_level) if six.PY3 else long(outline_level)]
+            self._outline_level = allowed_values[int(outline_level)]
 
     @property
     def page_break_before(self):
@@ -711,7 +710,7 @@ class ParagraphFormatUpdate(object):
                     .format(style_identifier, allowed_values))
             self._style_identifier = style_identifier
         else:
-            self._style_identifier = allowed_values[int(style_identifier) if six.PY3 else long(style_identifier)]
+            self._style_identifier = allowed_values[int(style_identifier)]
 
     @property
     def style_name(self):
@@ -868,7 +867,7 @@ class ParagraphFormatUpdate(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -896,7 +895,7 @@ class ParagraphFormatUpdate(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

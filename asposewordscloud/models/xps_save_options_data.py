@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class XpsSaveOptionsData(object):
@@ -259,7 +258,7 @@ class XpsSaveOptionsData(object):
                     .format(dml3_d_effects_rendering_mode, allowed_values))
             self._dml3_d_effects_rendering_mode = dml3_d_effects_rendering_mode
         else:
-            self._dml3_d_effects_rendering_mode = allowed_values[int(dml3_d_effects_rendering_mode) if six.PY3 else long(dml3_d_effects_rendering_mode)]
+            self._dml3_d_effects_rendering_mode = allowed_values[int(dml3_d_effects_rendering_mode)]
 
     @property
     def dml_effects_rendering_mode(self):
@@ -289,7 +288,7 @@ class XpsSaveOptionsData(object):
                     .format(dml_effects_rendering_mode, allowed_values))
             self._dml_effects_rendering_mode = dml_effects_rendering_mode
         else:
-            self._dml_effects_rendering_mode = allowed_values[int(dml_effects_rendering_mode) if six.PY3 else long(dml_effects_rendering_mode)]
+            self._dml_effects_rendering_mode = allowed_values[int(dml_effects_rendering_mode)]
 
     @property
     def dml_rendering_mode(self):
@@ -319,7 +318,7 @@ class XpsSaveOptionsData(object):
                     .format(dml_rendering_mode, allowed_values))
             self._dml_rendering_mode = dml_rendering_mode
         else:
-            self._dml_rendering_mode = allowed_values[int(dml_rendering_mode) if six.PY3 else long(dml_rendering_mode)]
+            self._dml_rendering_mode = allowed_values[int(dml_rendering_mode)]
 
     @property
     def file_name(self):
@@ -371,7 +370,7 @@ class XpsSaveOptionsData(object):
                     .format(iml_rendering_mode, allowed_values))
             self._iml_rendering_mode = iml_rendering_mode
         else:
-            self._iml_rendering_mode = allowed_values[int(iml_rendering_mode) if six.PY3 else long(iml_rendering_mode)]
+            self._iml_rendering_mode = allowed_values[int(iml_rendering_mode)]
 
     @property
     def update_ambiguous_text_font(self):
@@ -533,7 +532,7 @@ class XpsSaveOptionsData(object):
                     .format(color_mode, allowed_values))
             self._color_mode = color_mode
         else:
-            self._color_mode = allowed_values[int(color_mode) if six.PY3 else long(color_mode)]
+            self._color_mode = allowed_values[int(color_mode)]
 
     @property
     def jpeg_quality(self):
@@ -607,7 +606,7 @@ class XpsSaveOptionsData(object):
                     .format(numeral_format, allowed_values))
             self._numeral_format = numeral_format
         else:
-            self._numeral_format = allowed_values[int(numeral_format) if six.PY3 else long(numeral_format)]
+            self._numeral_format = allowed_values[int(numeral_format)]
 
     @property
     def optimize_output(self):
@@ -725,7 +724,7 @@ class XpsSaveOptionsData(object):
                     .format(compression_level, allowed_values))
             self._compression_level = compression_level
         else:
-            self._compression_level = allowed_values[int(compression_level) if six.PY3 else long(compression_level)]
+            self._compression_level = allowed_values[int(compression_level)]
 
     @property
     def digital_signature_details(self):
@@ -881,7 +880,7 @@ class XpsSaveOptionsData(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -909,7 +908,7 @@ class XpsSaveOptionsData(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

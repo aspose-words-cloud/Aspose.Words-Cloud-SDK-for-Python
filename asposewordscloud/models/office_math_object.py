@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class OfficeMathObject(object):
@@ -178,7 +177,7 @@ class OfficeMathObject(object):
                     .format(display_type, allowed_values))
             self._display_type = display_type
         else:
-            self._display_type = allowed_values[int(display_type) if six.PY3 else long(display_type)]
+            self._display_type = allowed_values[int(display_type)]
 
     @property
     def justification(self):
@@ -208,7 +207,7 @@ class OfficeMathObject(object):
                     .format(justification, allowed_values))
             self._justification = justification
         else:
-            self._justification = allowed_values[int(justification) if six.PY3 else long(justification)]
+            self._justification = allowed_values[int(justification)]
 
     @property
     def math_object_type(self):
@@ -238,7 +237,7 @@ class OfficeMathObject(object):
                     .format(math_object_type, allowed_values))
             self._math_object_type = math_object_type
         else:
-            self._math_object_type = allowed_values[int(math_object_type) if six.PY3 else long(math_object_type)]
+            self._math_object_type = allowed_values[int(math_object_type)]
 
 
     def extract_files_content(self, filesContentResult):
@@ -264,7 +263,7 @@ class OfficeMathObject(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -292,7 +291,7 @@ class OfficeMathObject(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

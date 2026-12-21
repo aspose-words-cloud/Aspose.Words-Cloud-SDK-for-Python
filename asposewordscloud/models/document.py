@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class Document(object):
@@ -249,7 +248,7 @@ class Document(object):
                     .format(source_format, allowed_values))
             self._source_format = source_format
         else:
-            self._source_format = allowed_values[int(source_format) if six.PY3 else long(source_format)]
+            self._source_format = allowed_values[int(source_format)]
 
 
     def extract_files_content(self, filesContentResult):
@@ -284,7 +283,7 @@ class Document(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -312,7 +311,7 @@ class Document(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

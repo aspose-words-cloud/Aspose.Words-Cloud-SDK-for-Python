@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class DotSaveOptionsData(object):
@@ -214,7 +213,7 @@ class DotSaveOptionsData(object):
                     .format(dml3_d_effects_rendering_mode, allowed_values))
             self._dml3_d_effects_rendering_mode = dml3_d_effects_rendering_mode
         else:
-            self._dml3_d_effects_rendering_mode = allowed_values[int(dml3_d_effects_rendering_mode) if six.PY3 else long(dml3_d_effects_rendering_mode)]
+            self._dml3_d_effects_rendering_mode = allowed_values[int(dml3_d_effects_rendering_mode)]
 
     @property
     def dml_effects_rendering_mode(self):
@@ -244,7 +243,7 @@ class DotSaveOptionsData(object):
                     .format(dml_effects_rendering_mode, allowed_values))
             self._dml_effects_rendering_mode = dml_effects_rendering_mode
         else:
-            self._dml_effects_rendering_mode = allowed_values[int(dml_effects_rendering_mode) if six.PY3 else long(dml_effects_rendering_mode)]
+            self._dml_effects_rendering_mode = allowed_values[int(dml_effects_rendering_mode)]
 
     @property
     def dml_rendering_mode(self):
@@ -274,7 +273,7 @@ class DotSaveOptionsData(object):
                     .format(dml_rendering_mode, allowed_values))
             self._dml_rendering_mode = dml_rendering_mode
         else:
-            self._dml_rendering_mode = allowed_values[int(dml_rendering_mode) if six.PY3 else long(dml_rendering_mode)]
+            self._dml_rendering_mode = allowed_values[int(dml_rendering_mode)]
 
     @property
     def file_name(self):
@@ -326,7 +325,7 @@ class DotSaveOptionsData(object):
                     .format(iml_rendering_mode, allowed_values))
             self._iml_rendering_mode = iml_rendering_mode
         else:
-            self._iml_rendering_mode = allowed_values[int(iml_rendering_mode) if six.PY3 else long(iml_rendering_mode)]
+            self._iml_rendering_mode = allowed_values[int(iml_rendering_mode)]
 
     @property
     def update_ambiguous_text_font(self):
@@ -593,7 +592,7 @@ class DotSaveOptionsData(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -621,7 +620,7 @@ class DotSaveOptionsData(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

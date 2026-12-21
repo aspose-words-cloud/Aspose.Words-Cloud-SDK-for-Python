@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class ReportEngineSettings(object):
@@ -156,7 +155,7 @@ class ReportEngineSettings(object):
                     .format(data_source_type, allowed_values))
             self._data_source_type = data_source_type
         else:
-            self._data_source_type = allowed_values[int(data_source_type) if six.PY3 else long(data_source_type)]
+            self._data_source_type = allowed_values[int(data_source_type)]
 
     @property
     def json_data_load_options(self):
@@ -254,7 +253,7 @@ class ReportEngineSettings(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -282,7 +281,7 @@ class ReportEngineSettings(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class HtmlFixedSaveOptionsData(object):
@@ -304,7 +303,7 @@ class HtmlFixedSaveOptionsData(object):
                     .format(dml3_d_effects_rendering_mode, allowed_values))
             self._dml3_d_effects_rendering_mode = dml3_d_effects_rendering_mode
         else:
-            self._dml3_d_effects_rendering_mode = allowed_values[int(dml3_d_effects_rendering_mode) if six.PY3 else long(dml3_d_effects_rendering_mode)]
+            self._dml3_d_effects_rendering_mode = allowed_values[int(dml3_d_effects_rendering_mode)]
 
     @property
     def dml_effects_rendering_mode(self):
@@ -334,7 +333,7 @@ class HtmlFixedSaveOptionsData(object):
                     .format(dml_effects_rendering_mode, allowed_values))
             self._dml_effects_rendering_mode = dml_effects_rendering_mode
         else:
-            self._dml_effects_rendering_mode = allowed_values[int(dml_effects_rendering_mode) if six.PY3 else long(dml_effects_rendering_mode)]
+            self._dml_effects_rendering_mode = allowed_values[int(dml_effects_rendering_mode)]
 
     @property
     def dml_rendering_mode(self):
@@ -364,7 +363,7 @@ class HtmlFixedSaveOptionsData(object):
                     .format(dml_rendering_mode, allowed_values))
             self._dml_rendering_mode = dml_rendering_mode
         else:
-            self._dml_rendering_mode = allowed_values[int(dml_rendering_mode) if six.PY3 else long(dml_rendering_mode)]
+            self._dml_rendering_mode = allowed_values[int(dml_rendering_mode)]
 
     @property
     def file_name(self):
@@ -416,7 +415,7 @@ class HtmlFixedSaveOptionsData(object):
                     .format(iml_rendering_mode, allowed_values))
             self._iml_rendering_mode = iml_rendering_mode
         else:
-            self._iml_rendering_mode = allowed_values[int(iml_rendering_mode) if six.PY3 else long(iml_rendering_mode)]
+            self._iml_rendering_mode = allowed_values[int(iml_rendering_mode)]
 
     @property
     def update_ambiguous_text_font(self):
@@ -578,7 +577,7 @@ class HtmlFixedSaveOptionsData(object):
                     .format(color_mode, allowed_values))
             self._color_mode = color_mode
         else:
-            self._color_mode = allowed_values[int(color_mode) if six.PY3 else long(color_mode)]
+            self._color_mode = allowed_values[int(color_mode)]
 
     @property
     def jpeg_quality(self):
@@ -652,7 +651,7 @@ class HtmlFixedSaveOptionsData(object):
                     .format(numeral_format, allowed_values))
             self._numeral_format = numeral_format
         else:
-            self._numeral_format = allowed_values[int(numeral_format) if six.PY3 else long(numeral_format)]
+            self._numeral_format = allowed_values[int(numeral_format)]
 
     @property
     def optimize_output(self):
@@ -880,7 +879,7 @@ class HtmlFixedSaveOptionsData(object):
                     .format(font_format, allowed_values))
             self._font_format = font_format
         else:
-            self._font_format = allowed_values[int(font_format) if six.PY3 else long(font_format)]
+            self._font_format = allowed_values[int(font_format)]
 
     @property
     def id_prefix(self):
@@ -932,7 +931,7 @@ class HtmlFixedSaveOptionsData(object):
                     .format(page_horizontal_alignment, allowed_values))
             self._page_horizontal_alignment = page_horizontal_alignment
         else:
-            self._page_horizontal_alignment = allowed_values[int(page_horizontal_alignment) if six.PY3 else long(page_horizontal_alignment)]
+            self._page_horizontal_alignment = allowed_values[int(page_horizontal_alignment)]
 
     @property
     def page_margins(self):
@@ -1133,7 +1132,7 @@ class HtmlFixedSaveOptionsData(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -1161,7 +1160,7 @@ class HtmlFixedSaveOptionsData(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

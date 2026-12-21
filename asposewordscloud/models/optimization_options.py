@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class OptimizationOptions(object):
@@ -87,7 +86,7 @@ class OptimizationOptions(object):
                     .format(ms_word_version, allowed_values))
             self._ms_word_version = ms_word_version
         else:
-            self._ms_word_version = allowed_values[int(ms_word_version) if six.PY3 else long(ms_word_version)]
+            self._ms_word_version = allowed_values[int(ms_word_version)]
 
 
     def extract_files_content(self, filesContentResult):
@@ -102,7 +101,7 @@ class OptimizationOptions(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -130,7 +129,7 @@ class OptimizationOptions(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

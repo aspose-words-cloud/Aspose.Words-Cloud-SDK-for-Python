@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class PdfDigitalSignatureDetailsData(object):
@@ -129,7 +128,7 @@ class PdfDigitalSignatureDetailsData(object):
                     .format(hash_algorithm, allowed_values))
             self._hash_algorithm = hash_algorithm
         else:
-            self._hash_algorithm = allowed_values[int(hash_algorithm) if six.PY3 else long(hash_algorithm)]
+            self._hash_algorithm = allowed_values[int(hash_algorithm)]
 
     @property
     def location(self):
@@ -208,7 +207,7 @@ class PdfDigitalSignatureDetailsData(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -236,7 +235,7 @@ class PdfDigitalSignatureDetailsData(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

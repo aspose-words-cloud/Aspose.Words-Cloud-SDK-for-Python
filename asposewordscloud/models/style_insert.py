@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class StyleInsert(object):
@@ -114,7 +113,7 @@ class StyleInsert(object):
                     .format(style_type, allowed_values))
             self._style_type = style_type
         else:
-            self._style_type = allowed_values[int(style_type) if six.PY3 else long(style_type)]
+            self._style_type = allowed_values[int(style_type)]
 
 
     def extract_files_content(self, filesContentResult):
@@ -131,7 +130,7 @@ class StyleInsert(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -159,7 +158,7 @@ class StyleInsert(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(

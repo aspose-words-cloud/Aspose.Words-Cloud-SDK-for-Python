@@ -40,8 +40,7 @@ import uuid
 
 # python 2 and python 3 compatibility library
 from urllib.parse import urlencode
-from six.moves.urllib.parse import quote
-import six
+from urllib.parse import quote
 from urllib3 import encode_multipart_formdata
 
 from asposewordscloud.configuration import Configuration
@@ -63,10 +62,10 @@ class ApiClient(object):
         to the API
     """
 
-    PRIMITIVE_TYPES = (float, bool, bytes, six.text_type) + six.integer_types
+    PRIMITIVE_TYPES = (float, bool, bytes, str, int)
     NATIVE_TYPES_MAPPING = {
         'int': int,
-        'long': int if six.PY3 else long,  #pylint: disable=undefined-variable
+        'long': int,
         'float': float,
         'str': str,
         'bool': bool,
@@ -429,10 +428,7 @@ class ApiClient(object):
 
         # request url
         url = ''
-        if six.PY3:
-            url = self.configuration.host + resource_path
-        else:
-            url = (self.configuration.host + resource_path).encode('utf8')
+        url = self.configuration.host + resource_path
 
         # perform request and return response
         response_data = self.request(
@@ -442,7 +438,7 @@ class ApiClient(object):
             _request_timeout=None)
 
         return_data = self.deserialize(response_data.data, response_data.getheaders(), 'object')
-        access_token = return_data['access_token'] if six.PY3 else return_data['access_token'].encode('utf8')
+        access_token = return_data['access_token']
         self.configuration.access_token = access_token
 
     def __call_api(
@@ -494,10 +490,7 @@ class ApiClient(object):
 
         # request url
         url = ''
-        if six.PY3:
-            url = self.configuration.host + resource_path
-        else:
-            url = (self.configuration.host + resource_path).encode('utf8')
+        url = self.configuration.host + resource_path
 
         # perform request and return response
         response_data = self.request(
@@ -548,11 +541,11 @@ class ApiClient(object):
             # Convert attribute name to json key in
             # model definition for request.
             obj_dict = {obj.attribute_map[attr]: getattr(obj, attr)
-                        for attr, _ in six.iteritems(obj.swagger_types)
+                        for attr, _ in obj.swagger_types.items()
                         if getattr(obj, attr) is not None}
 
         return {key: self.sanitize_for_serialization(val)
-                for key, val in six.iteritems(obj_dict)}
+                for key, val in obj_dict.items()}
 
     def getFilenameFromHeaders(self, headers):
         disposition = ""
@@ -750,8 +743,7 @@ class ApiClient(object):
                 return decoder.MultipartDecoder(data, content_type, 'UTF-8')
 
         # fetch data from response object
-        if six.PY3:
-            data = data.decode('utf8')
+        data = data.decode('utf8')
         try:
             data = json.loads(data)
         except:
@@ -782,7 +774,7 @@ class ApiClient(object):
             if klass.startswith('dict('):
                 sub_kls = re.match(r'dict\(([^,]*), (.*)\)', klass).group(2)
                 return {k: self.__deserialize(v, sub_kls)
-                        for k, v in six.iteritems(data)}
+                        for k, v in data.items()}
 
             # convert str to class
             if klass in self.NATIVE_TYPES_MAPPING:
@@ -883,7 +875,7 @@ class ApiClient(object):
         new_params = []
         if collection_formats is None:
             collection_formats = {}
-        for k, v in six.iteritems(params) if isinstance(params, dict) else params:  # noqa: E501
+        for k, v in params.items() if isinstance(params, dict) else params:  # noqa: E501
             if k in collection_formats:
                 collection_format = collection_formats[k]
                 if collection_format == 'multi':
@@ -1008,9 +1000,7 @@ class ApiClient(object):
         try:
             return klass(data)
         except UnicodeEncodeError:
-            if not six.PY3:
-                return data.encode('utf8')
-            return six.u(data)
+            return data
         except TypeError:
             return data
 
@@ -1076,7 +1066,7 @@ class ApiClient(object):
 
         kwargs = {}
         if klass.swagger_types is not None:
-            for attr, attr_type in six.iteritems(klass.swagger_types):
+            for attr, attr_type in klass.swagger_types.items():
                 if (data is not None and
                         klass.attribute_map[attr] in data and
                         isinstance(data, (list, dict))):

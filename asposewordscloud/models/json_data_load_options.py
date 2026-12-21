@@ -28,7 +28,6 @@ import re  # noqa: F401
 
 import typing_extensions
 import datetime
-import six
 import json
 
 class JsonDataLoadOptions(object):
@@ -141,7 +140,7 @@ class JsonDataLoadOptions(object):
                     .format(simple_value_parse_mode, allowed_values))
             self._simple_value_parse_mode = simple_value_parse_mode
         else:
-            self._simple_value_parse_mode = allowed_values[int(simple_value_parse_mode) if six.PY3 else long(simple_value_parse_mode)]
+            self._simple_value_parse_mode = allowed_values[int(simple_value_parse_mode)]
 
 
     def extract_files_content(self, filesContentResult):
@@ -158,7 +157,7 @@ class JsonDataLoadOptions(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if value is None:
                 continue
@@ -186,7 +185,7 @@ class JsonDataLoadOptions(object):
         """Returns the model properties as a dict"""
         result = {}
 
-        for attr, _ in six.iteritems(self.swagger_types):
+        for attr, _ in self.swagger_types.items():
             value = getattr(self, attr)
             if isinstance(value, list):
                 result[self.attribute_map[attr]] = list(map(
